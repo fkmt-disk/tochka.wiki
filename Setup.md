@@ -24,7 +24,7 @@ lazy val root = (project in file("."))
     SchemaGenaratorPlugin
   )
   .settings(
-    name := "tochka-test",
+    name := "sample",
     version := "1.0",
     scalaVersion := "2.11.5",
     SchemaGenaratorPlugin.schemaConf := "conf/tochka-schema.xml"

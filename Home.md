@@ -24,7 +24,8 @@ Book.where(_.title == "hoge").set(price := 1000).update
 Book.where(_.price <= 1000).remove
 ```
 
-これを実現するために、CaseClassとか、そのコンパニオンクラスとかを定義する必要があります。  
+これを実現するために、CaseClassとか、  
+そのコンパニオンクラスとかを定義する必要があります。  
 が、その辺のことは[Introduction](Introduction)をご参照ください。
 
 ---
