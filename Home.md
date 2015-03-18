@@ -18,7 +18,7 @@ Book.insert(Book(author="FooBar", title="HogeFuga", price=1200))
 val books: Seq[Book] = Book.where(_.author == "foo" && _.price >= 2000).find
 
 // update
-Book.where(_.title == "hoge").set(price = 1000).update
+Book.where(_.title == "hoge").set(price := 1000).update
 
 // remove
 Book.where(_.price <= 1000).remove
