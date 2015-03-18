@@ -49,7 +49,8 @@ implicit db: MongoDB = client("test")
 
 MongoDBとの接続方法の詳細はCasbahのドキュメントを参照してください。
 
-MongoDB型の変数をimplicitで定義していますが、これはinsert/find/update/removeの定義が、以下のようになっているためです。
+MongoDB型の変数をimplicitで定義していますが、  
+これはinsert/find/update/removeの定義が、以下のようになっているためです。
 
 ```scala
 // updateの場合。findやremoveも同じ感じです。
@@ -63,7 +64,7 @@ val book = Book(title = "FooBar", author = "HogeHuga", price = 2000)
 Book.insert(book)
 ```
 
-mongoコマンドで見ると、以下のようになります。
+mongoコマンドでInsertの結果を見ると、以下のようになります。
 
 ```javascript
 > db.Book.find()
@@ -72,13 +73,14 @@ mongoコマンドで見ると、以下のようになります。
 
 CaseClass名がそのままコレクション名になります。  
 CollectionNameアノテーションをつけて明示的にコレクション名を指定することもできます。  
-[Schema定義](DefSchema)
+
+その他、Schema定義については[こちら](DefSchema)。
 
 ---
 
 ##### Find
 
-全部取得するとき。
+全件取得するとき。
 
 ```scala
 val books: Seq[Book] = Book.findAll
@@ -90,7 +92,9 @@ val books: Seq[Book] = Book.findAll
 val books: Seq[Book] = Book.where(_.title == "Foobar" && _.price >= 1000).find
 ```
 
-whereの中で使っているプレイスホルダーのアンダースコアは、コンパニオンクラスです。  
+whereの中で使っているプレイスホルダーのアンダースコアの型は、  
+CaseClassのコンパニオンクラスです。
+
 省略しないで書くと、以下のようになります。
 
 ```scala
@@ -100,7 +104,7 @@ val books: Seq[Book] = Book.where {
 }.find
 ```
 
-型がBook.typeになっているのはCaseClassでなく、コンパニオンの方だからです。
+型がBook.typeになっているのはCaseClassでなく、コンパニオンの型だから。
 
 アンダースコアは22個まで使えます。  
 そんなに使わないと思うけど。
@@ -147,7 +151,7 @@ Book.where(_.author == "Hogefuga").remove
 ほぼ同じです。  
 findやupdateの代わりにremoveにするだけ。
 
-全件削除する場合はコチラ。
+全件削除する場合。
 
 ```scala
 Book.drop

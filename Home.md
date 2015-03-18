@@ -11,6 +11,9 @@ findの条件式をタイプセーフに書いたりできるようにしまし�
 こんな感じ。
 
 ```scala
+// insert
+Book.insert(Book(author="FooBar", title="HogeFuga", price=1200))
+
 // find
 val books: Seq[Book] = Book.where(_.author == "foo" && _.price >= 2000).find
 
@@ -19,9 +22,6 @@ Book.where(_.title == "hoge").set(price = 1000).update
 
 // remove
 Book.where(_.price <= 1000).remove
-
-// insert
-Book.insert(Book(author="FooBar", title="HogeFuga", price=1200))
 ```
 
 これを実現するために、CaseClassとか、そのコンパニオンクラスとかを定義する必要があります。  
