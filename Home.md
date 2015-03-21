@@ -35,6 +35,8 @@ Book.where(_.price <= 1000).remove
 
 * [Setup](Setup)
 
+* [Schema定義](DefSchema)
+
 * [SchemaGeneratorPlugin](SchmeGeneratorPlugin)
 
 * [CasbahDSLとの対比](CasbahDSLComparison)

@@ -5,7 +5,7 @@
 
 ### Introduction
 
-例として、以下のようなCaseClassのデータを、MongoDBに登録してみるとします。
+例として、以下のようなCaseClassのデータを、MongoDBに登録してみます。
 
 ```scala
 case class Book(title: String, author: String, price: Int)
@@ -72,7 +72,8 @@ mongoコマンドでInsertの結果を見ると、以下のようになります
 ```
 
 CaseClass名がそのままコレクション名になります。  
-CollectionNameアノテーションをつけて明示的にコレクション名を指定することもできます。  
+CollectionNameアノテーションをつけて  
+明示的にコレクション名を指定することもできます。
 
 その他、Schema定義については[こちら](DefSchema)。
 
@@ -126,11 +127,12 @@ Book.where(_.author == "Hogefuga").set(_.price := 100000).update
 ```
 
 where句はfindと同じです。  
-setも仕組みは一緒で、プレイスホルダーで使ってるのはコンパニオンクラスになります。
+setも仕組みは一緒で、プレイスホルダーで使ってるのは  
+コンパニオンクラスになります。
 
 set句では代入演算子(=)ではなく:=を使います。
 
-更新対象となるドキュメントがないときはInsertする、Upsert。
+更新対象となるドキュメントがないときにInsertする、Upsertを使いたい場合。
 
 ```scala
 Book.where(_.author == "Hogefuga").set(_.price := 100000).upsert

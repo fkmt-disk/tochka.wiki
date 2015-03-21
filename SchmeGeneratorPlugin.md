@@ -9,7 +9,7 @@
 
 2. データ（CaseClass）の構造をXMLで書きます。
 
-3. sbtで「schemaGen」と書きます。
+3. sbtで「schemaGen」コマンドをたたきます。
 
 ---
 
@@ -67,15 +67,18 @@ settings(
 
 見たままですが。
 
-<class>のschemaにtrueにすると、  
-コンパニオンクラスがSchemaをextendsするようになります。
+`<class>`のschemaにtrueにすると、  
+コンパニオンクラスがSchema[T]をextendsするようになります。
 
 ネストするCaseClassにはschema=falseにします（省略するとfalseです）。
 
-<field>のtypeには型を指定しますが、  
-自パッケージの場合は省略して「.」と書けます。
+`<field>`のtypeには型を指定しますが、  
+同じパッケージにあるクラスの場合は、パッケージ名を省略して「.」と書けます。
 
 上の例だと、Publisherは同パッケージなので、「.Publisher」のように書けます。
+
+`com.mongodb.casbah.Imports._`が常にimportされるので  
+`ObjectId`の場合もパッケージ名を省略できます。
 
 ---
 
@@ -86,9 +89,9 @@ CaseClassとコンパニオンクラスが生成されます。
 
 2.で挙げた例の場合、以下のようなクラスが生成されます。
 
-`src/main/scala/tochka/test/schema/Book.scala`
 
 ```scala
+// src/main/scala/tochka/test/schema/Book.scala
 package tochka.test.schema
 
 import com.mongodb.casbah.Imports._
@@ -112,9 +115,8 @@ object Book extends Schema[Book] {
 }
 ```
 
-`src/main/scala/tochka/test/schema/Publisher.scala`
-
 ```scala
+// src/main/scala/tochka/test/schema/Publisher.scala
 package tochka.test.schema
 
 import com.mongodb.casbah.Imports._
@@ -127,3 +129,9 @@ case class Publisher(
   price: Int
 )
 ```
+
+PublisherはBookにネストされるCaseClassなので、  
+直接`Publisher.findAll`のようなことはできません。  
+そのため、コンパニオンクラスは作られません。  
+この辺の指定を`<class>`のschema属性でコントロールします。
+
