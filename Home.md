@@ -26,7 +26,7 @@ Book.where(_.price <= 1000).remove
 
 これを実現するために、CaseClassとか、  
 そのコンパニオンクラスとかを定義する必要があります。  
-が、その辺のことは[Introduction](Introduction)をご参照ください。
+その辺のことは[Introduction](Introduction)をご参照ください。
 
 ---
 
