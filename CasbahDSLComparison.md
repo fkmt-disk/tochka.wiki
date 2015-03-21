@@ -154,13 +154,6 @@ TestColl.where(_.price < 5 && _.price > 1 && _.stock >= 1).find
 対応してません。  
 対応するかどうかは考え中。。。
 
-```scala
-// Casbah
-db("TestColl").find( $nor( "price" $eq 1.99 , "qty" $lt 20, "sale" $eq true ) )
-
-// Tochka ... not implemented
-```
-
 ---
 
 ##### $exists
