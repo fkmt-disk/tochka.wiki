@@ -7,6 +7,8 @@
 
 Casbahの書き方とTochkaの書き方の比較。
 
+---
+
 ##### $eq
 
 ```scala
@@ -26,9 +28,10 @@ Intを引数にとる「==」メソッドを作ってます。
 戻り値の型は「Boolean」ではなく「WhereClause」という型を返すようになってます。
 
     TODO
-    これ書いてて、whereメソッドのバグに気づいた。。。
+    これ書いてて、whereメソッドのバグに気づいた。
     別のコレクションのWhereClauseをwhereメソッドで使えてしまう。。。
 
+---
 
 ##### $ne
 
@@ -40,6 +43,7 @@ db("TestColl").find("price" $ne 1000)
 TestColl.where(_.price != 1000).find
 ```
 
+---
 
 ##### $gt, $gte
 
@@ -53,6 +57,7 @@ TestColl.where(_.price > 10).find
 TestColl.where(_.price >= 10).find
 ```
 
+---
 
 ##### $lt, $lte
 
@@ -66,6 +71,7 @@ TestColl.where(_.price < 100).find
 TestColl.where(_.price <= 100).find
 ```
 
+---
 
 ##### $in
 
@@ -82,6 +88,7 @@ TestColl.where(_.size /+ Seq("S", "M", "L")).find
     「&&」や「||」と一緒に使う際の、演算子の優先順位の関係で
     こんなのになりました。。。
 
+---
 
 ##### $nin
 
@@ -95,6 +102,7 @@ TestColl.where(_.size /- Seq("S", "XXL")).find
 
     ホントは「notIn」にしたかったが、、、以下同文。
 
+---
 
 ##### $all
 
@@ -108,6 +116,7 @@ TestColl.where(_.size /++ Seq("S", "M", "L")).find
 
     ホントは「all」に、、、
 
+---
 
 ##### $or
 
@@ -119,6 +128,7 @@ db("TestColl").find( $or( "price" $lt 5 $gt 1, "promotion" $eq true ) )
 TestColl.where(_.price < 5 || _.price > 1 || _.promotion == true).find
 ```
 
+---
 
 ##### $and
 
@@ -130,12 +140,14 @@ db("TestColl").find( $and( "price" $lt 5 $gt 1, "stock" $gte 1 ) )
 TestColl.where(_.price < 5 && _.price > 1 && _.stock >= 1).find
 ```
 
+---
 
 ##### $not
 
 対応してません。  
 必要性もあまり感じないので、今のところ対応する予定もなし。
 
+---
 
 ##### $nor
 
@@ -149,6 +161,7 @@ db("TestColl").find( $nor( "price" $eq 1.99 , "qty" $lt 20, "sale" $eq true ) )
 // Tochka ... not implemented
 ```
 
+---
 
 ##### $exists
 
@@ -158,6 +171,7 @@ CaseClassでスキーマを定義してしまっているので、必要ない�
     スキーマレスのDBでスキーマを定義してしまうことに対する葛藤はある。。。
     MongoDB使うなら、GroovyとかNodeJS使ったほうがいいと思う。
 
+---
 
 ##### $mod
 
@@ -165,18 +179,21 @@ CaseClassでスキーマを定義してしまっているので、必要ない�
 どこでどういう使い方をするのか、何の役に立つのかよくわかってないので、  
 今のところ対応予定なし。
 
+---
 
 ##### $type
 
 対応してません。  
 CaseClassでスキーマを定義してしまっているので、必要ないはず。
 
+---
 
 ##### $where
 
 対応してません。  
 あれば便利かもしれないが、、、今のところ対応予定なし。
 
+---
 
 ##### $regex
 
@@ -193,12 +210,14 @@ TestColl.where(_.foo =~ "^bar$".r).find
 Casbahでは２通りの書き方があるが、
 TochkaではRegExpを引数にとる「=~」メソッドのみ。
 
+---
 
 ##### $elemMatch
 
 対応してません。  
 対応するかどうか迷っているところ。
 
+---
 
 ##### $size
 
@@ -207,5 +226,4 @@ TochkaではRegExpを引数にとる「=~」メソッドのみ。
 
 ---
 
-Geospatial系、Update系のDSLはすべて未対応。
-
+その他Geospatial系、Update系のDSLはすべて未対応。
