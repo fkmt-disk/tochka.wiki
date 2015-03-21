@@ -67,7 +67,7 @@ settings(
 
 見たままですが。
 
-`<class>`のschemaにtrueにすると、  
+`<class>`のschemaをtrueにすると、  
 コンパニオンクラスがSchema[T]をextendsするようになります。
 
 ネストするCaseClassにはschema=falseにします（省略するとfalseです）。
