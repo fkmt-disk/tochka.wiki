@@ -206,8 +206,8 @@ db("TestColl").find("foo" $regex "^bar$")
 TestColl.where(_.foo =~ "^bar$".r).find
 ```
 
-当たり前だが、Stringのフィールドのみ。
-Casbahでは２通りの書き方があるが、
+当たり前だが、Stringのフィールドのみ。  
+Casbahでは２通りの書き方があるが、  
 TochkaではRegExpを引数にとる「=~」メソッドのみ。
 
 ---
